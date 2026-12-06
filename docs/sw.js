@@ -1,4 +1,4 @@
-const CACHE_NAME = "rotorcalculator-web-1.37.0-466476f74f";
+const CACHE_NAME = "rotorcalculator-web-1.37.0-ca40000bb0";
 const PRECACHE = [
   "./",
   "./.nojekyll",
