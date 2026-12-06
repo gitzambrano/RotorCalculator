@@ -26,7 +26,7 @@
 ## 4. Repository workflow
 
 - Read the [related repository map](README.md#related-repositories) and each listed repository's README and AGENTS files before editing. Check ownership before reusing code or configuration. Verify affected contracts on both sides. Document any transfer of configuration or ownership.
-- Verify that the checkout is on current `main` before each write. Commit source, tests, compiled web assets, and verified release artifacts directly to `main`. Create branches or pull requests only when the maintainer requests them. Never force-push.
+- Verify that the checkout is on current `main` before each write. Commit source, tests, compiled web assets, and verified release artifacts directly to `main`. Create branches or pull requests only when the maintainer requests them. Force-push only when rewriting history on purpose, with `--force-with-lease`.
 - Keep temporary builds, test outputs, logs, captures, and diagnostics under `scratch/`. Default diagnostic, evaluation, and capture scripts to that directory. Track only `scratch/.gitkeep` there. Inspect `git status` before each commit and stage only intended files.
 
 ## 5. Verification
