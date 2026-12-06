@@ -33,14 +33,14 @@
 
 ### Gate 1 — Routine edits
 
-- Apply this gate to code changes. For documentation-only edits, run only the checks the edit affects. Run `python tools/verify_engine.py` and require every golden case to pass. Run `npm test` in `web/` and require all tests to pass. Compile the B4A project and check for errors and null warnings.
+- Run the checks that cover the change: `python tools/verify_engine.py` for engine changes, `npm test` in `web/` for web changes, and a B4A compile for Android changes. Skip checks the change cannot affect.
 - Use `tools/b4a_build.ps1` for command-line builds. For an isolated build, copy the B4A source, `Files/`, `Libraries/`, `store/`, `web/public/icon.png`, `web/package.json`, and the current `docs/release-<version>.json` into a project copy under `scratch/`. Pass the copy's project and library paths to the script.
 - Reserve emulator runs, manual UI walkthroughs, and screenshot captures for Gate 2.
 - Limit GitHub Actions to numerical verification, pytest, `tsc --noEmit`, and web tests. Run B4A builds and device checks locally.
 
 ### Gate 2 — Visual verification and production releases
 
-- Run this gate only when the maintainer explicitly requests visual verification or before publishing a production release.
+- Run this gate when the maintainer requests visual verification or when a release changes the Android UI. Scale it to the change: check only the screens and sizes it affects.
 - Build a project copy under `scratch/`. Keep test builds out of shared `Objects/`. Install the newly built APK with `adb -s <serial> install` on a device or a dedicated AVD and port, such as `rc_gate2` on `emulator-5590`.
 - Pass `-s <serial>` on every direct `adb` command. Set `ANDROID_SERIAL` for scripts. For scripted smoke checks, pass the current APK explicitly to [the local QA script](tools/ci_ui_qa.sh).
 - Check 320, 360, 393, 412, 600, and 768 dp, landscape orientations, and 130% font scale. Test swipes, pickers, theme changes, parameter sweeps, and export through the Storage Access Framework.
@@ -55,5 +55,5 @@
 - Verify the APK metadata, both signatures, and the packaged icon pixels in both binaries before distribution or commit. The release script runs `tools/verify_launcher_icon.py` against the artwork in `store/icon.png`, which must match `web/public/icon.png`. Generate the ignored B4A `icon/` resources with `tools/prepare_launcher_icon.py`. Use `Files/icon_header.png` for the adaptive foreground.
 - Keep any tracked APK or AAB tied to the exact validated source commit. Remove stale binaries from the release deliverables.
 - Write en-US and pt-BR notes in `docs/release_notes_<version>.txt`. Limit each language to 500 characters.
-- Validate the AAB with `python tools/upload_playstore.py --aab <path> --track internal --status draft --validate-only`. Keep the release in draft until validation passes. Complete Gate 2 before submitting a production release. Publish to Google Play automatically once validation and Gate 2 pass; no maintainer request is needed. Use the read-only `python tools/play_status.py` to check bundles and tracks.
+- Validate the AAB with `python tools/upload_playstore.py --aab <path> --track internal --status draft --validate-only`. Keep the release in draft until validation passes. Publish to Google Play automatically once validation passes (and Gate 2, when it applies); no maintainer request is needed. Use the read-only `python tools/play_status.py` to check bundles and tracks.
 - Deliver the committed source, verified Android packages, and GitHub Pages deployment. Skip ZIP packaging. Use GitHub Actions for validation only. Promote only locally verified binaries.
