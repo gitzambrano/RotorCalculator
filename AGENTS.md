@@ -33,7 +33,7 @@
 
 ### Gate 1 — Routine edits
 
-- Apply this gate to routine edits, including documentation. Run `python tools/verify_engine.py` and require every golden case to pass. Run `npm test` in `web/` and require all tests to pass. Compile the B4A project and check for errors and null warnings.
+- Apply this gate to code changes. For documentation-only edits, run only the checks the edit affects. Run `python tools/verify_engine.py` and require every golden case to pass. Run `npm test` in `web/` and require all tests to pass. Compile the B4A project and check for errors and null warnings.
 - Use `tools/b4a_build.ps1` for command-line builds. For an isolated build, copy the B4A source, `Files/`, `Libraries/`, `store/`, `web/public/icon.png`, `web/package.json`, and the current `docs/release-<version>.json` into a project copy under `scratch/`. Pass the copy's project and library paths to the script.
 - Reserve emulator runs, manual UI walkthroughs, and screenshot captures for Gate 2.
 - Limit GitHub Actions to numerical verification, pytest, `tsc --noEmit`, and web tests. Run B4A builds and device checks locally.
