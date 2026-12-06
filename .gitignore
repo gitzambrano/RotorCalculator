@@ -1,0 +1,50 @@
+# Scratch workspace & temporary test artifacts
+scratch/*
+!scratch/.gitkeep
+output/
+qa-results/
+qa-results-*/
+eval-screenshots/
+screenshots_mobile/
+temp_eval_screens/
+temp_human_eval/
+temp_ui.xml
+.playwright-cli/
+tests/screenshots/
+
+# B4A Build intermediates
+# Deterministic output from tools/prepare_launcher_icon.py
+icon/
+Objects/
+AutoBackups/
+
+# Python & Environment cache
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+
+# Web dependencies and build
+node_modules/
+web/dist/
+web/.vite/
+
+# OS and Editor files
+Thumbs.db
+Desktop.ini
+.DS_Store
+.idea/
+.vscode/
+.claude/
+*.bak
+*.tmp
+
+# Signing / publishing secrets (never version)
+Key/
+*.keystore
+*.jks
+*.pepk*
+*.pem
+*service_account*.json
+.env
+.env.*
