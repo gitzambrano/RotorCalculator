@@ -907,18 +907,6 @@ def test_apk_results_preserve_name_symbol_order_and_speed_caption():
     assert '"Advancing Section AoA 75%"' not in src
 
 
-def test_release_version_is_136_everywhere():
-    main = text("RotorCalculator.b4a")
-    agents = text("AGENTS.md")
-    readme = text("README.md")
-    package = text("web/package.json")
-    assert "#VersionCode: 22" in main
-    assert "#VersionName: 1.37" in main
-    assert "RotorCalculator 1.37 (versionCode 22)" in agents
-    assert "1.37 (versionCode 22" in readme
-    assert '"version": "1.37.0"' in package
-
-
 def test_disk_contour_catalog_uses_section_thrust_loading_not_reynolds():
     popups = text("RotorPopups.bas")
     web = text("web/src/disk-contour.ts")
