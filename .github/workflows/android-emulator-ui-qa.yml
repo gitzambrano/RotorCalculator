@@ -1,11 +1,15 @@
-name: Android 1.35 emulator smoke
+name: Android emulator smoke
 on:
-  push:
+  workflow_run:
+    workflows: ["RotorCalculator 1.36 native QA build (temporary signing key)"]
+    types: [completed]
     branches: [main]
-    paths:
-      - ".github/workflows/android-emulator-ui-qa.yml"
-      - "tools/android_emulator_smoke.py"
   workflow_dispatch:
+    inputs:
+      native_run_id:
+        description: Successful native QA workflow run ID
+        required: true
+        type: string
 
 permissions:
   contents: read
@@ -13,6 +17,7 @@ permissions:
 
 jobs:
   emulator-qa:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-22.04
     timeout-minutes: 30
     steps:
@@ -20,8 +25,8 @@ jobs:
       - name: Retrieve APK compiled on Windows with ephemeral test key
         uses: actions/download-artifact@v4
         with:
-          name: rotorcalculator-1.35-temp-signed-qa-apk
-          run-id: 40603802051
+          name: rotorcalculator-1.36-temp-signed-qa-apk
+          run-id: ${{ github.event.workflow_run.id || inputs.native_run_id }}
           github-token: ${{ github.token }}
           path: scratch/native-qa
       - name: Confirm candidate APK exists
@@ -53,7 +58,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: rotorcalculator-1.35-android-emulator-qa
+          name: rotorcalculator-android-emulator-qa
           path: scratch/screenshots/
           if-no-files-found: ignore
           retention-days: 7
