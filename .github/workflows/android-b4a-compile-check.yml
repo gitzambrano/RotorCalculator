@@ -106,7 +106,8 @@ jobs:
           $ErrorActionPreference = "Stop"
           $keystore = Join-Path $env:RUNNER_TEMP "rotorcalculator-ci-test-only.keystore"
           $keytool = Join-Path $env:JAVA_HOME "bin\keytool.exe"
-          $password = "rotorCI_ephemeral_2026"
+          $password = [Convert]::ToHexString([Security.Cryptography.RandomNumberGenerator]::GetBytes(20))
+          Write-Output "::add-mask::$password"
           & $keytool -genkeypair -noprompt -alias rotorci -keyalg RSA -keysize 2048 -validity 2 -storetype JKS -keystore $keystore -storepass $password -keypass $password -dname "CN=RotorCalculator CI QA, OU=Temporary Test, O=CI, C=BR"
           if ($LASTEXITCODE -ne 0) { throw "Temporary CI keystore creation failed." }
           Add-Content -Path $env:B4A_INI -Value @(
