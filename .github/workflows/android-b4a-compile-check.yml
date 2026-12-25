@@ -1,4 +1,4 @@
-name: RotorCalculator 1.36 native QA build (temporary signing key)
+name: RotorCalculator native QA build (temporary signing key)
 on:
   push:
     branches: [main]
@@ -128,7 +128,7 @@ jobs:
           $ErrorActionPreference = "Stop"
           Push-Location $env:GITHUB_WORKSPACE
           try {
-            & $env:B4A_BUILDER "-Task=Build" "-NoSign=False" "-ShowWarnings=True" "-INI=$env:B4A_INI" "-BaseFolder=$env:GITHUB_WORKSPACE" "-Project=RotorCalculator.b4a" "-Output=RotorCalculator-1.36-CI.apk"
+            & $env:B4A_BUILDER "-Task=Build" "-NoSign=False" "-ShowWarnings=True" "-INI=$env:B4A_INI" "-BaseFolder=$env:GITHUB_WORKSPACE" "-Project=RotorCalculator.b4a" "-Output=RotorCalculator-CI.apk"
             if ($LASTEXITCODE -ne 0) { throw "B4A compiler failed with $LASTEXITCODE. Inspect compiler diagnostic output." }
           } finally {
             Pop-Location
@@ -153,7 +153,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: rotorcalculator-1.36-temp-signed-qa-apk
+          name: rotorcalculator-temp-signed-qa-apk
           path: Objects/**/*.apk
           retention-days: 7
           if-no-files-found: warn

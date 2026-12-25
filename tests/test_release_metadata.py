@@ -30,7 +30,8 @@ def test_web_and_android_versions_are_in_sync():
     assert docs["versionCode"] == android_code
     assert docs["package"] == "flightdyn.rotorcalculator"
     assert docs["apkSha256"] is None  # Never invent a hash before a real Android build.
-    assert docs["androidArtifactStatus"] == "pending-signed-build"
+    # Set to published only after tools/play_status.py shows the versionCode in production.
+    assert docs["androidArtifactStatus"] in {"pending-signed-build", "published-google-play"}
 
 
 def test_google_play_release_notes_languages_and_lengths():
