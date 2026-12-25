@@ -52,7 +52,7 @@ Every requirement in this specification has a unique alphanumeric identifier. Re
 
 ### 2.2 Synchronized Planform Physics
 
-All 14 geometric parameters represent mutually coupled physical quantities:
+All 17 geometric parameters represent mutually coupled physical quantities:
 Rotor Radius $R$ [m], Blade Count $N_b$ [–], Root Cutout $x_0 = r_0 / R$ [–], Reference Root Chord $c_R$ [m], Tip Chord $c_T$ [m], Taper Ratio $c_T/c_R$ [–], Reference Solidity $\sigma_{\text{REF}}$ [–], Actual Solidity $\sigma_{\text{act}}$ [–], Thrust-Weighted Solidity $\sigma_{\text{TR}}$ [–], Aspect Ratio $AR$ [–], Swept Disk Area $A_{\text{DISK}} = \pi R^2$ [m²], Reference Blade Area $A_{\text{REF}}$ [m²], Actual Blade Area $A_{\text{act}}$ [m²], Root Pitch $\theta_R$ [deg], Tip Pitch $\theta_T$ [deg], Total Blade Twist $\theta_{\text{twist}}$ [deg], and Three-Quarter Pitch $\theta_{75}$ [deg].
 
 The reference linear chord law is:
@@ -215,7 +215,7 @@ The operating state couples four core quantities: Rotor Speed $\Omega$ (RPM), Co
 
 ## 4. Results and Diagnostics
 
-Results shall display 65 aerodynamic quantities organized into nine canonical sections:
+Results shall display 77 aerodynamic quantities organized into eight canonical sections (+ MODEL STATUS):
 
 Section 1: **MAIN PERFORMANCE** — Thrust $T$, Shaft Power $P$, Shaft Torque $Q$.  
 Section 2: **IN-PLANE FORCES & MOMENTS** — In-Plane Force $H$, Side Force $Y$, Roll Moment $M_x$, Pitch Moment $M_y$.  
@@ -257,7 +257,7 @@ Section 9: **ATMOSPHERE & INFLOW** — Rotor Speed $\Omega$, Collective Pitch $\
 
 **PLOT-1** — The parameter sweep tool shall evaluate universal plots across advance ratio $\mu_x$.
 
-**PLOT-2** — Any of the 61 scalar output quantities shall be selectable as the dependent variable (Y-axis).
+**PLOT-2** — Any of the 73 scalar output quantities shall be selectable as the dependent variable (Y-axis).
 
 **PLOT-3** — The horizontal axis (X-axis) shall support Advance Ratio $\mu_x$, Forward Airspeed $V_x$, and Advance-to-Inflow Ratio $\mu_x/\lambda$.
 
@@ -390,7 +390,7 @@ All azimuth annotations shall maintain safe clearances preventing edge clipping 
 
 **SET-3** — The main menu shall provide Settings, Quick Unit Converter, Physics & Equations, Restore Factory Presets, Install App (Web), and About.
 
-**SET-4** — Physics & Equations shall operate completely offline, displaying MathML equations and technical derivations (`physics_help.html`, `physics_help_light.html`, `physics_help_midnight.html`).
+**SET-4** — Physics & Equations shall operate completely offline, displaying MathML equations and technical derivations (`physics_help.html`, `physics_help_light.html`, `physics_help_midnight.html`, `physics_help_sepia.html`).
 
 **SET-5** — The web application shall provide an install icon button in the header and support Progressive Web App (PWA) offline execution.
 
@@ -464,7 +464,7 @@ All azimuth annotations shall maintain safe clearances preventing edge clipping 
 
 **QA-3** — Tests shall verify collective pitch trim bisection bracketing and non-uniqueness detection.
 
-**QA-4** — Parameter sweep tests shall verify all 61 output variables, 5 curve families, custom values, and all 5 sweep trim modes.
+**QA-4** — Parameter sweep tests shall verify all 73 output variables, 5 curve families, custom values, and all 5 sweep trim modes.
 
 **QA-5** — Sweep Chart, TABLE, CSV, and PNG exports shall share one authoritative sampled dataset.
 
